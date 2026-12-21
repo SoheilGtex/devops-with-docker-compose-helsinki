@@ -1,0 +1,12 @@
+services:
+  frontend:
+    image: soheilgtexx/helsinki-frontend:latest
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:5001:5001"
+
+  backend:
+    image: soheilgtexx/helsinki-backend:latest
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:8080:8080"
