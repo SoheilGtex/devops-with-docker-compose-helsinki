@@ -33,6 +33,10 @@ services:
 
   nginx:
     image: nginx
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
     ports:
       - "127.0.0.1:8000:80"
     volumes:
