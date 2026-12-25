@@ -2,21 +2,18 @@ services:
   frontend:
     image: soheilgtexx/helsinki-frontend:latest
     platform: linux/amd64
-    ports:
-      - "127.0.0.1:5001:5001"
 
   backend:
     image: soheilgtexx/helsinki-backend:latest
     platform: linux/amd64
     environment:
+      REQUEST_ORIGIN: http://localhost:8000
       REDIS_HOST: redis
       POSTGRES_HOST: db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DATABASE: postgres
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:8080:8080"
 
   redis:
     image: redis:7-alpine
