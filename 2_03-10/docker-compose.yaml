@@ -30,3 +30,10 @@ services:
       POSTGRES_DB: postgres
     volumes:
       - ./database:/var/lib/postgresql
+
+  nginx:
+    image: nginx
+    ports:
+      - "127.0.0.1:8000:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
